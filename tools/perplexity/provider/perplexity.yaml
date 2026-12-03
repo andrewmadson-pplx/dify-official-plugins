@@ -29,3 +29,4 @@ identity:
   - search
 tools:
 - tools/perplexity_search.yaml
+- tools/perplexity_web_search.yaml

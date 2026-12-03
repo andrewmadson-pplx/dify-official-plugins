@@ -40,10 +40,6 @@ parameters:
       zh_Hans: sonar-pro
     value: sonar-pro
   - label:
-      en_US: sonar-reasoning
-      zh_Hans: sonar-reasoning
-    value: sonar-reasoning
-  - label:
       en_US: sonar-reasoning-pro
       zh_Hans: sonar-reasoning-pro
     value: sonar-reasoning-pro

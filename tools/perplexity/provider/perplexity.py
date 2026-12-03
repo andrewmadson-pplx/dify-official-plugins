@@ -1,7 +1,7 @@
 from typing import Any
 import requests
 from dify_plugin.errors.tool import ToolProviderCredentialValidationError
-from tools.perplexity_search import PERPLEXITY_API_URL
+from tools.perplexity_web_search import PERPLEXITY_SEARCH_API_URL
 from dify_plugin import ToolProvider
 
 
@@ -12,19 +12,9 @@ class PerplexityProvider(ToolProvider):
             "Content-Type": "application/json",
             "X-Pplx-Integration": "dify",
         }
-        payload = {
-            "model": "sonar",
-            "messages": [
-                {"role": "system", "content": "You are a helpful assistant."},
-                {"role": "user", "content": "Hello"},
-            ],
-            "max_tokens": 16,
-            "temperature": 0.1,
-            "top_p": 0.9,
-            "stream": False,
-        }
+        payload = {"query": "Perplexity", "max_results": 1}
         try:
-            response = requests.post(PERPLEXITY_API_URL, json=payload, headers=headers)
+            response = requests.post(PERPLEXITY_SEARCH_API_URL, json=payload, headers=headers, timeout=30)
             response.raise_for_status()
         except requests.RequestException as e:
             raise ToolProviderCredentialValidationError(f"Failed to validate Perplexity API key: {str(e)}")
