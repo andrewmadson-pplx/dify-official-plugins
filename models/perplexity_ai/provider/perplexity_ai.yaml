@@ -1,0 +1,80 @@
+provider: perplexity_ai
+label:
+  en_US: Perplexity
+description:
+  en_US: Decisions API decision models for Graphon 0.7.0 text Chat question classifiers only.
+  zh_Hans: 仅支持 Graphon 0.7.0 文本 Chat 问题分类器的 Decisions API 决策模型。
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#E5E7EB"
+help:
+  title:
+    en_US: Get your Perplexity API key
+  url:
+    en_US: https://console.perplexity.ai
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+  - customizable-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_route
+      label:
+        en_US: API Route
+      type: select
+      required: true
+      default: perplexity
+      options:
+        - value: perplexity
+          label:
+            en_US: Perplexity (api.perplexity.ai)
+        - value: openrouter
+          label:
+            en_US: OpenRouter (openrouter.ai)
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter the API key for the selected route
+model_credential_schema:
+  model:
+    label:
+      en_US: Model ID
+    placeholder:
+      en_US: Enter a Decisions model ID, for example pplx-decider-flash-latest
+  credential_form_schemas:
+    - variable: api_route
+      label:
+        en_US: API Route
+      type: select
+      required: true
+      default: perplexity
+      options:
+        - value: perplexity
+          label:
+            en_US: Perplexity (api.perplexity.ai)
+        - value: openrouter
+          label:
+            en_US: OpenRouter (openrouter.ai)
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter the API key for the selected route
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+      - models/llm/*.yaml
+extra:
+  python:
+    provider_source: provider/perplexity_ai.py
+    model_sources:
+      - models/llm/llm.py
