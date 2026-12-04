@@ -1,0 +1,92 @@
+description:
+  human:
+    en_US: Search the web with the Perplexity Search API and get ranked results with titles, URLs and page snippets.
+    zh_Hans: 使用 Perplexity Search API 搜索网络，返回带有标题、URL 和页面摘要的排序结果。
+  llm: Searches the web with the Perplexity Search API. Returns ranked results, each with a title, URL, snippet and dates.
+extra:
+  python:
+    source: tools/perplexity_web_search.py
+identity:
+  author: langgenius
+  label:
+    en_US: Perplexity Web Search
+    zh_Hans: Perplexity 网络搜索
+  name: perplexity_web_search
+parameters:
+- form: llm
+  human_description:
+    en_US: The search query.
+    zh_Hans: 搜索查询。
+  label:
+    en_US: Query
+    zh_Hans: 查询
+  llm_description: The search query.
+  name: query
+  required: true
+  type: string
+- default: 10
+  form: form
+  human_description:
+    en_US: The maximum number of results to return.
+    zh_Hans: 返回结果的最大数量。
+  label:
+    en_US: Max Results
+    zh_Hans: 最大结果数
+  max: 20
+  min: 1
+  name: max_results
+  required: false
+  type: number
+- form: form
+  human_description:
+    en_US: Only return results published within this period.
+    zh_Hans: 仅返回在此时间段内发布的结果。
+  label:
+    en_US: Search Recency Filter
+    zh_Hans: 搜索时间过滤器
+  name: search_recency_filter
+  options:
+  - label:
+      en_US: Hour
+      zh_Hans: 小时
+    value: hour
+  - label:
+      en_US: Day
+      zh_Hans: 天
+    value: day
+  - label:
+      en_US: Week
+      zh_Hans: 周
+    value: week
+  - label:
+      en_US: Month
+      zh_Hans: 月
+    value: month
+  - label:
+      en_US: Year
+      zh_Hans: 年
+    value: year
+  required: false
+  type: select
+- default: ''
+  form: form
+  human_description:
+    en_US: Domains or URLs to include, separated by commas. Prefix a domain with "-" to exclude it.
+    zh_Hans: 要包含的域名或 URL，用逗号分隔。在域名前加 "-" 可将其排除。
+  label:
+    en_US: Search Domain Filter
+    zh_Hans: 搜索域过滤器
+  name: search_domain_filter
+  required: false
+  type: string
+- default: ''
+  form: form
+  human_description:
+    en_US: Two-letter ISO 3166-1 country code, such as US, to rank results for that country.
+    zh_Hans: 两位 ISO 3166-1 国家代码（例如 US），用于返回与该国家更相关的结果。
+  label:
+    en_US: Country
+    zh_Hans: 国家
+  name: country
+  required: false
+  type: string
