@@ -31,3 +31,14 @@ Both Chatflow and Workflow applications support adding `Perplexity Search` tool 
 ![](path_to_agent_application_image.png)
 
 Add the `Perplexity Search` tool in the Agent application, then enter relevant commands to invoke this tool.
+
+### 4. Perplexity Web Search
+
+The `Perplexity Web Search` tool calls the [Perplexity Search API](https://docs.perplexity.ai/api-reference/search-post) and returns ranked web results with a title, URL, snippet and dates for each result. Use it when your workflow or agent needs raw search results instead of a generated answer.
+
+Optional settings:
+
+- **Max Results**: 1 to 20 results, 10 by default.
+- **Search Recency Filter**: hour, day, week, month or year.
+- **Search Domain Filter**: domains or URLs, separated by commas. Prefix a domain with `-` to exclude it.
+- **Country**: a two-letter ISO 3166-1 code, such as `US`.
