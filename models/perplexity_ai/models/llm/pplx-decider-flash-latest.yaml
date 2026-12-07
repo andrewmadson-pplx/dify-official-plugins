@@ -1,0 +1,15 @@
+model: pplx-decider-flash-latest
+label:
+  en_US: pplx-decider-flash-latest
+  zh_Hans: pplx-decider-flash-latest
+model_type: llm
+features: []
+model_properties:
+  mode: chat
+  context_size: 256000
+parameter_rules: []
+pricing:
+  input: '0.01'
+  output: '0'
+  unit: '0.000001'
+  currency: USD

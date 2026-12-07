@@ -1,0 +1,15 @@
+[project]
+name = "perplexity-ai"
+version = "0.0.1"
+description = "Decisions API adapter for Dify question classifiers"
+requires-python = ">=3.12"
+dependencies = ["dify-plugin==0.10.2", "httpx>=0.28,<1"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
