@@ -32,6 +32,15 @@ Both Chatflow and Workflow applications support adding `Perplexity Search` tool 
 
 Add the `Perplexity Search` tool in the Agent application, then enter relevant commands to invoke this tool.
 
+`Perplexity Search` calls the [Perplexity Agent API](https://docs.perplexity.ai/docs/agent-api/quickstart) and returns an answer with its citation URLs.
+
+Optional settings:
+
+- **Effort**: fast, low or medium. `low` is the default. Higher effort searches more and takes longer.
+- **Model ID**: a model from the [Agent API model list](https://docs.perplexity.ai/docs/agent-api/models), such as `openai/gpt-5.4-mini`. When set, it replaces Effort and the tool adds web search.
+- **Search Recency Filter**: hour, day, week, month or year.
+- **Search Domain Filter**: domains, separated by commas. Prefix a domain with `-` to exclude it.
+
 ### 4. Perplexity Web Search
 
 The `Perplexity Web Search` tool calls the [Perplexity Search API](https://docs.perplexity.ai/api-reference/search-post) and returns ranked web results with a title, URL, snippet and dates for each result. Use it when your workflow or agent needs raw search results instead of a generated answer.
