@@ -12,6 +12,7 @@ from dify_plugin.errors.tool import ToolProviderCredentialValidationError
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from provider.perplexity import PerplexityProvider
+from tools.perplexity_search import PerplexityAITool
 from tools.perplexity_web_search import PerplexityWebSearchTool
 
 
@@ -41,9 +42,9 @@ def transport(monkeypatch):
     return calls, handler
 
 
-def invoke(params):
+def invoke(params, tool=PerplexityWebSearchTool):
     runtime = ToolRuntime(credentials={"perplexity_api_key": "test-key"}, user_id=None, session_id=None)
-    return list(PerplexityWebSearchTool(runtime=runtime, session=None).invoke(params.copy()))
+    return list(tool(runtime=runtime, session=None).invoke(params.copy()))
 
 
 def test_request_and_results(transport):
@@ -109,5 +110,70 @@ def test_yaml_registered():
     names = [p["name"] for p in tool["parameters"]]
     assert names == ["query", "max_results", "search_recency_filter", "search_domain_filter", "country"]
     answer = yaml.safe_load((ROOT / "tools/perplexity_search.yaml").read_text())
-    models = next(p for p in answer["parameters"] if p["name"] == "model")
-    assert "sonar-reasoning" not in [o["value"] for o in models["options"]]
+    names = [p["name"] for p in answer["parameters"]]
+    assert names == [
+        "query", "effort", "model_id", "max_tokens", "temperature", "top_p", "search_domain_filter", "search_recency_filter"
+    ]
+
+
+AGENT_RESPONSE = {
+    "output": [
+        {"type": "search_results", "results": [{"id": 1, "url": "https://example.test/a"}, {"id": 2, "url": "https://example.test/b"}]},
+        {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "Answer [web:1]"}]},
+    ]
+}
+
+
+def test_answer_defaults_to_effort(transport):
+    calls, handler = transport
+    handler.body = AGENT_RESPONSE
+    messages = invoke({"query": "q", "model": "sonar", "search_domain_filter": ""}, PerplexityAITool)
+    request, body = calls[-1]
+    assert request.url == "https://api.perplexity.ai/v1/responses"
+    assert request.headers["X-Pplx-Integration"] == "dify"
+    assert body == {
+        "input": "q",
+        "max_output_tokens": 4096,
+        "temperature": 0.7,
+        "top_p": 1,
+        "effort": "low",
+    }
+    assert messages[0].message.json_object == {
+        "content": "Answer [web:1]",
+        "role": "assistant",
+        "citations": ["https://example.test/a", "https://example.test/b"],
+    }
+
+
+def test_answer_model_id_and_filters(transport):
+    calls, handler = transport
+    handler.body = AGENT_RESPONSE
+    invoke(
+        {
+            "query": "q",
+            "effort": "medium",
+            "model_id": " openai/gpt-5.4-mini ",
+            "max_tokens": 400,
+            "search_recency_filter": "hour",
+            "search_domain_filter": "example.com, -spam.test",
+        },
+        PerplexityAITool,
+    )
+    body = calls[-1][1]
+    assert body["model"] == "openai/gpt-5.4-mini"
+    assert body["instructions"] == "Be precise and concise."
+    assert "effort" not in body
+    assert body["max_output_tokens"] == 400
+    assert body["tools"] == [
+        {
+            "type": "web_search",
+            "filters": {"search_recency_filter": "hour", "search_domain_filter": ["example.com", "-spam.test"]},
+        }
+    ]
+
+
+def test_answer_without_message(transport):
+    _, handler = transport
+    handler.body = {"output": []}
+    messages = invoke({"query": "q"}, PerplexityAITool)
+    assert messages[0].message.json_object["content"] == "Unable to get a valid response"
